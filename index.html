@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vani Meesala | Data Engineering & Backend Developer</title>
+<meta name="description" content="Vani Meesala, CS graduate and IEEE-published author. Data engineering (Snowflake, SQL), backend (Java, Python, Flask) and NLP projects." />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600&display=swap" />
+<style>
+:root{
+  --navy:#0f172a; --ink:#1e293b; --muted:#475569; --bg:#eef2f6; --card:#fff;
+  --line:#d5dde6; --accent:#1d4ed8; --accent-soft:#dbe6fb; --gold:#b45309; --gold-soft:#fdf0d9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.2}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:92%;max-width:1060px;margin:0 auto}
+
+/* Top nav */
+.topbar{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:1px solid #1e293b}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.topbar strong{color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-size:18px}
+.topbar nav{display:flex;gap:6px;flex-wrap:wrap}
+.topbar nav a{color:#b9cde4;text-decoration:none;font-weight:500;font-size:15px;padding:6px 10px;border-radius:6px}
+.topbar nav a:hover{color:#fff;background:#1e293b}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;padding:56px 0 64px}
+.hero .wrap{display:flex;align-items:center;gap:48px}
+.hero img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:4px solid #64748b;flex-shrink:0;background:#1e293b}
+.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:6px}
+.role{font-size:clamp(17px,2.2vw,21px);color:#cbd5e1;margin-bottom:18px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.badge{background:var(--gold-soft);color:var(--gold);font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px}
+.badge i{margin-right:6px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.btn-primary{background:#fff;color:var(--navy)}
+.btn-primary:hover{background:var(--accent-soft)}
+.btn-ghost{border-color:#64748b;color:#fff}
+.btn-ghost:hover{border-color:#fff}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:#1e293b}
+.btn-line{border-color:var(--navy);color:var(--navy)}
+.btn-line:hover{background:var(--navy);color:#fff}
+
+/* Sections */
+section{padding:56px 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:30px;margin-bottom:24px;color:var(--navy)}
+.about p{max-width:70ch;margin-bottom:14px;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:26px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.fact b{display:block;color:var(--navy);margin-bottom:2px}
+.fact span{color:var(--muted);font-size:15px}
+
+/* Projects */
+.projects{display:grid;gap:22px}
+.project{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+.project.featured{border:2px solid var(--navy)}
+.project header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.project h3{font-size:22px;color:var(--navy)}
+.tag{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--gold-soft);color:var(--gold);white-space:nowrap}
+.tag.blue{background:var(--accent-soft);color:var(--accent)}
+.summary{color:var(--muted);margin-bottom:14px;max-width:75ch}
+.project ul{margin:0 0 16px 20px;max-width:75ch}
+.project li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.chips span{background:#e8edf3;border:1px solid #c3ccd7;color:#111827;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Skills / education */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.skill-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.skill-box h3{font-size:17px;margin-bottom:8px;color:var(--navy)}
+.skill-box p{color:var(--muted);font-size:15px}
+.edu{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:14px}
+.edu b{color:var(--navy)}
+.edu p{color:var(--muted)}
+
+/* Resume + contact */
+.resume-box{background:var(--navy);color:#fff;border-radius:14px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.resume-box h2{color:#fff;margin:0 0 4px;font-size:26px}
+.resume-box p{color:#cbd5e1}
+.contact-links{display:flex;gap:40px;flex-wrap:wrap}
+.contact-item{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px}
+.contact-icon{width:60px;height:60px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:25px;transition:border-color .2s,transform .2s}
+.contact-item:hover .contact-icon{border-color:var(--accent);transform:scale(1.07)}
+
+footer{background:var(--navy);color:#cbd5e1;text-align:center;padding:18px 0;font-size:14px}
+
+@media (max-width:720px){
+  .hero .wrap{flex-direction:column;text-align:center;gap:24px}
+  .badges,.cta{justify-content:center}
+  .topbar strong{display:none}
+  .topbar .wrap{justify-content:center}
+  .project{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <strong>Vani Meesala</strong>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="myphoto.jpg" alt="Photo of Vani Meesala" />
+    <div>
+      <h1>Vani Meesala</h1>
+      <p class="role">  CSE (AI & ML) Graduate · Software Developer · Data Engineering & Machine Learning</p>
+      <div class="badges">
+        <span class="badge"><i class="fa-solid fa-book-open"></i>IEEE published author</span>
+        <span class="badge"><i class="fa-solid fa-trophy"></i>Hackathon 3rd Prize</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="Graduate_Resume.pdf" download><i class="fa-solid fa-download"></i>Download resume</a>
+        <a class="btn btn-ghost" href="#projects">View projects</a>
+        <a class="btn btn-ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about" class="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <p>I'm a Computer Science graduate who builds data pipelines, backend applications and machine learning systems. I work with Java, Python, SQL, and I like turning a messy problem into software that works.</p>
+    <p>My work covers a cloud data platform, a published NLP research paper, and several full-stack web apps. I'm looking for a data engineering or backend role, and I keep sharpening my Data Structures and Algorithms alongside.</p>
+    <div class="facts">
+      <div class="fact"><b>Looking for</b><span>Data Engineer / Backend Developer / (fresher)</span></div>
+      <div class="fact"><b>Strongest at</b><span> Java, Python, C, SQL, JavaScript, HTML, CSS, OOP, DSA, DBMS, Machine Learning, NLP, Pandas, NumPy, Scikit-learn, Oracle SQL, MongoDB, Node.js</span></div>
+      <div class="fact"><b>Research</b><span>IEEE paper on legal-judgment classification</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="projects">
+
+      <!-- 1. StaySphere -->
+      <article class="project featured">
+        <header>
+          <h3>🏨 StaySphere: Hotel Chain Operations Analytics Platform</h3>
+          <span class="tag blue">Data engineering</span>
+        </header>
+        <p class="summary">An end-to-end Snowflake platform that turns raw hotel business data into dashboards and KPIs.</p>
+        <ul>
+          <li>Automated ingestion from AWS S3 into Snowflake with Snowpipe, organised into RAW, VALIDATED and CURATED layers.</li>
+          <li>Designed a Kimball star schema and implemented SCD Type 2 to keep full history of changing records.</li>
+          <li>Used Streams and Tasks for incremental updates, plus stored procedures to flag data anomalies.</li>
+          <li>Added row-level access, data masking and audit logging. Built KPI dashboards with Streamlit and Altair.</li>
+        </ul>
+        <div class="chips"><span>Snowflake</span><span>SQL</span><span>AWS S3</span><span>Snowpipe</span><span>Streams &amp; Tasks</span><span>ETL</span><span>Star Schema</span><span>SCD Type 2</span><span>Streamlit</span></div>
+        <div class="links">
+          <a class="btn btn-dark" href="https://github.com/vanimeesala7/Hotel_Chain_Operations_Data_Platform" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>GitHub</a>
+          <!-- Add once deployed: <a class="btn btn-line" href="YOUR_STREAMLIT_URL">Live demo</a> -->
+        </div>
+      </article>
+
+      <!-- 2. Longformer -->
+      <article class="project featured">
+        <header>
+          <h3>⚖️ Judgment Classification with Domain-Adapted Longformer</h3>
+          <span class="tag">IEEE publication</span>
+        </header>
+        <p class="summary">A legal NLP system that predicts the outcome of Indian Supreme Court judgments.</p>
+        <ul>
+          <li>Trained on 26,000+ judgments with domain-adaptive pretraining to handle legal language.</li>
+          <li>Classifies outcomes as Allowed, Dismissed, Transferred or Remanded; tested sequence lengths from 1024 to 4096 tokens.</li>
+          <li>Used weighted loss and FP16 training to handle class imbalance. Best model: <b>~90% accuracy, 0.85 macro F1</b>.</li>
+          <li>Built a Flask interface so users can try the model.</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>NLP</span><span>Longformer</span><span>PyTorch</span><span>Hugging Face</span><span>Domain Adaptation</span><span>Flask</span></div>
+        <div class="links">
+          <a class="btn btn-dark" href="https://ieeexplore.ieee.org/document/11724070" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-lines"></i>Read the paper</a>
+        </div>
+      </article>
+
+      <!-- 3. MyPaytm -->
+      <article class="project">
+        <header>
+          <h3>💳 MyPaytm: Online Payment &amp; Banking System</h3>
+          <span class="tag blue">Full-stack</span>
+        </header>
+        <p class="summary">A web app that simulates digital banking: accounts, payments and transaction history.</p>
+        <ul>
+          <li>Registration, login and session management; dashboard showing the current balance.</li>
+          <li>Money transfers by mobile number or account details, with matching credit and debit updates.</li>
+          <li>Transaction history and an admin module. Built with JSP, Java and Oracle SQL, with a later Node.js and MongoDB version.</li>
+        </ul>
+        <div class="chips"><span>Java</span><span>JSP</span><span>Oracle SQL</span><span>Node.js</span><span>MongoDB</span><span>CRUD</span><span>Sessions</span></div>
+        <div class="links">
+          <a class="btn btn-dark" href="https://github.com/vanimeesala7/MyPaytm" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>GitHub</a>
+        </div>
+      </article>
+
+
+      
+<!-- 4. CodeGuru -->
+<article class="project">
+  <header>
+    <h3>👨‍💻 CodeGuru: Online Code Editor &amp; Judge</h3>
+    <span class="tag blue">Full-stack</span>
+  </header>
+  <p class="summary">
+    A web-based platform for writing, executing, saving and managing
+    code snippets across multiple programming languages.
+  </p>
+  <ul>
+    <li>Implemented user registration, login and authentication using PHP and MySQL.</li>
+    <li>Built a browser-based code editor supporting code execution in multiple programming languages.</li>
+    <li>Added code snippet saving, execution history and a leaderboard.</li>
+    <li>Developed profile management and an admin dashboard.</li>
+  </ul>
+  <div class="chips">
+    <span>PHP</span><span>MySQL</span><span>HTML</span>
+    <span>CSS</span><span>JavaScript</span><span>XAMPP</span>
+  </div>
+  <div class="links">
+    <a class="btn btn-dark"
+       href="https://github.com/vanimeesala7/codeguru_my_project"
+       target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-github"></i>GitHub
+    </a>
+  </div>
+</article>
+
+
+      <!-- 5. Movie Recommendation -->
+      <article class="project">
+        <header>
+          <h3>🎬 Movie Recommendation System</h3>
+          <span class="tag blue">Machine learning</span>
+        </header>
+        <p class="summary">A content-based recommender built on the TMDB 5000 Movies dataset.</p>
+        <ul>
+          <li>Cleaned the data with Pandas and converted movie text to features using TF-IDF.</li>
+          <li>Ranked similar movies with cosine similarity (Scikit-learn).</li>
+          <li>Flask web app where users pick a movie and get recommendations.</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>TF-IDF</span><span>Cosine Similarity</span><span>Flask</span></div>
+        <div class="links">
+          <a class="btn btn-dark" href="https://github.com/vanimeesala7/Movie_Recommendation_System" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>GitHub</a>
+        </div>
+      </article>
+
+      <!-- 6. Vacation Planner -->
+      <article class="project">
+        <header>
+          <h3>✈️ Vacation Planner</h3>
+          <span class="tag">Hackathon 3rd Prize · ₹2,500</span>
+        </header>
+        <p class="summary">A Flask web app that builds personalised vacation plans from a traveller's preferences.</p>
+        <ul>
+          <li>Built the Flask backend and form handling for entering and managing trip details.</li>
+          <li>Developed during a hackathon, from idea to working app, and won Third Prize.</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>Flask</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Form Handling</span></div>
+        <div class="links">
+          <!-- TODO: replace with your Vacation Planner repo URL -->
+          <a class="btn btn-dark" href="https://github.com/vanimeesala7" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>GitHub profile</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skill-grid">
+
+      <div class="skill-box">
+        <h3>Programming Languages</h3>
+        <p>Java, Python, C, SQL, JavaScript</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Web Technologies</h3>
+        <p>HTML, CSS, JSP, Node.js</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Databases</h3>
+        <p>Oracle SQL, MongoDB, Snowflake</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Data Engineering &amp; Cloud</h3>
+        <p>AWS S3, Snowpipe, Snowflake Streams &amp; Tasks, ETL Pipelines, Data Processing, Data Validation, Star Schema, Kimball Modeling, SCD Type 2</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Machine Learning &amp; NLP</h3>
+        <p>Machine Learning, Natural Language Processing (NLP), Scikit-learn, Pandas, NumPy, TF-IDF, Cosine Similarity, Text Preprocessing, Feature Extraction, Transformers, Longformer</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Data Visualization</h3>
+        <p>Streamlit, Data Visualization, Exploratory Data Analysis</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Core Computer Science</h3>
+        <p>Data Structures &amp; Algorithms, Object-Oriented Programming (OOP), DBMS, Problem Solving, Authentication, CRUD Operations</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Tools &amp; Platforms</h3>
+        <p>Git, GitHub, VS Code, Jupyter Notebook</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education &amp; certifications</h2>
+    <!-- EDIT: replace the bracketed text with your real details -->
+   <div class="edu">
+  <b>B.Tech – Computer Science & Engineering (AI & ML)</b>
+  <p>
+    Lakireddy Bali Reddy College of Engineering ·
+    2022–2026 · Graduated June 2026
+  </p>
+</div>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="wrap">
+    <div class="resume-box">
+      <div>
+        <h2>Want the full picture?</h2>
+        <p>One-page resume, tailored for data engineering and backend roles.</p>
+      </div>
+      <a class="btn btn-primary" href="Graduate_Resume.pdf" download><i class="fa-solid fa-download"></i>Download resume</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact me</h2>
+    <div class="contact-links">
+      <a class="contact-item" href="mailto:vanimeesala22117@gmail.com"><div class="contact-icon"><i class="fa-solid fa-envelope"></i></div><span>Email</span></a>
+      <a class="contact-item" href="https://github.com/vanimeesala7" target="_blank" rel="noopener noreferrer"><div class="contact-icon"><i class="fa-brands fa-github"></i></div><span>GitHub</span></a>
+      <a class="contact-item" href="https://linkedin.com/in/vani-meesala" target="_blank" rel="noopener noreferrer"><div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div><span>LinkedIn</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Vani Meesala. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
